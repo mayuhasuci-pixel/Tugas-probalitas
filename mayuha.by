@@ -1,0 +1,66 @@
+# Sistem Informasi Absensi Mahasiswa
+# Nama: Mis Mayuha Suci
+
+# INDUK
+class Mahasiswa:
+    def __init__(self, nama, nim, prodi):
+        self.nama = nama
+        self.nim = nim
+        self.prodi = prodi
+        self.total_hadir = 0
+        self.total_pertemuan = 0
+
+    def absen(self, status="Hadir"):
+        self.total_pertemuan += 1
+        if status == "Hadir":
+            self.total_hadir += 1
+        print(f"{self.nama} - {status}")
+
+    def tampilkan_data(self):
+        print(f"Nama: {self.nama} | NIM: {self.nim} | Prodi: {self.prodi}")
+
+    def persentase_hadir(self):
+        if self.total_pertemuan == 0:
+            return 0
+        return (self.total_hadir / self.total_pertemuan) * 100
+
+# TURUNAN 1
+class MahasiswaReguler(Mahasiswa):
+    def __init__(self, nama, nim, prodi, kelas):
+        super().__init__(nama, nim, prodi)
+        self.kelas = kelas
+
+    def cek_status(self):
+        persen = self.persentase_hadir()
+        if persen >= 75:
+            print(f"{self.nama} BOLEH ikut ujian, hadir {persen:.0f}%")
+        else:
+            print(f"{self.nama} TIDAK BOLEH ikut ujian, hadir {persen:.0f}%")
+
+# TURUNAN 2
+class MahasiswaBeasiswa(Mahasiswa):
+    def __init__(self, nama, nim, prodi, jenis_beasiswa):
+        super().__init__(nama, nim, prodi)
+        self.jenis_beasiswa = jenis_beasiswa
+
+    def cek_beasiswa(self):
+        persen = self.persentase_hadir()
+        if persen >= 85:
+            print(f"Beasiswa {self.jenis_beasiswa} {self.nama} AMAN, hadir {persen:.0f}%")
+        else:
+            print(f"Beasiswa {self.jenis_beasiswa} {self.nama} TERANCAM, hadir {persen:.0f}%")
+
+# OBJEK DARI NAMA KAMU
+mis1 = MahasiswaReguler("Mis Mayuha Suci", "24010101", "Ilmu Komputer", "A")
+mis1.tampilkan_data()
+mis1.absen("Hadir")
+mis1.absen("Hadir")
+mis1.absen("Alpa")
+mis1.cek_status()
+
+print("---")
+
+mis2 = MahasiswaBeasiswa("Mis Mayuha Suci", "24010101", "Ilmu Komputer", "KIP Kuliah")
+mis2.absen("Hadir")
+mis2.absen("Hadir")
+mis2.cek_beasiswa()
